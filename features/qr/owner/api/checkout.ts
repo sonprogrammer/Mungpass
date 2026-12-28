@@ -62,7 +62,7 @@ export const checkout = async (usageId: string): Promise<ApiRes<CheckoutRes>> =>
 
     const totalPrice = (product.price || 0) + extraCharge
 
-    // * 체크아웃
+    // * 체크아웃. 다른 기기에서 먼저 퇴실 처리했으면 금액을 덮어쓰지 않도록 이용 중인 기록만 수정함
     const { data: updateDate, error: updateError } = await supabase.from('usage_logs')
         .update({
             ended_at: now.toISOString(),
@@ -71,11 +71,15 @@ export const checkout = async (usageId: string): Promise<ApiRes<CheckoutRes>> =>
             total_price: totalPrice
         })
         .eq('id', usageId)
+        .eq('status', 'staying')
         .select()
-        .single()
+        .maybeSingle()
     if (updateError) {
         console.error('체크 아웃 상태 변경 api error from checkout file', updateError)
         return { success: false, message: '체크 아웃요청 실패. 다시 시도 해주세요'}
+    }
+    if (!updateDate) {
+        return { success: false, message: '이미 퇴실 처리된 이용 기록입니다.'}
     }
 
 
