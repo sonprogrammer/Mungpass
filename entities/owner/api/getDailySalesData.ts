@@ -18,9 +18,7 @@ export const getDailySalesData = async (shopId: string, selectedMonth: string): 
             .select(`
                                                 started_at,
                                                 status,
-                                                product: product_id (
-                                                    price
-                                                )
+                                                total_price
                                             `)
             .eq('shop_id', shopId)
             .gte('started_at', startDate)
@@ -32,11 +30,7 @@ export const getDailySalesData = async (shopId: string, selectedMonth: string): 
         }
 
         const salesMap = data.reduce<Record<string, DailySalesData>>((acc, cur) => {
-            const productInfo = Array.isArray(cur.product)
-                ? cur.product[0]
-                : cur.product;
-
-            if (cur.status !== "completed" || !productInfo) {
+            if (cur.status !== "completed") {
                 return acc;
             }
 
@@ -50,7 +44,8 @@ export const getDailySalesData = async (shopId: string, selectedMonth: string): 
                 };
             }
 
-            acc[dateKey].sales += productInfo.price ?? 0;
+            // * 초과 요금이 포함된 최종 금액. 월 합계, 오늘 매출과 같은 기준임
+            acc[dateKey].sales += cur.total_price ?? 0;
             acc[dateKey].visits += 1;
 
             return acc;
