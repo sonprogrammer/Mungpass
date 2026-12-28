@@ -3,7 +3,7 @@
 import { VactationFromDB } from "@/features/owner/my-store/model"
 import { supabaseServer } from "@/shared/api/supabase/server"
 import { ApiRes } from "@/shared/model"
-import { format } from "date-fns"
+import { toKstDate } from "@/shared/utils"
 
 
 
@@ -12,7 +12,7 @@ export const getVacation = async (shopId: string):Promise<ApiRes<VactationFromDB
 
         const supabase = await supabaseServer()
 
-        const today = format(new Date(), 'yyyy-MM-dd')
+        const today = toKstDate()
 
         const { data, error } = await supabase.from('shop_vacations').select('*')
             .eq('shop_id', shopId)

@@ -2,13 +2,14 @@
 
 import { supabaseServer } from "@/shared/api/supabase/server"
 import { ApiRes } from "@/shared/model"
-import { endOfDay, parseISO, startOfDay } from "date-fns"
+import { getKstTodayStart } from "@/shared/utils"
+import { addDays, parseISO } from "date-fns"
 
 export const getExpectSales = async (shopId: string): Promise<ApiRes<number>> => {
     const supabase = await supabaseServer()
     
-    const todayStart = startOfDay(new Date()).toISOString()
-    const todayEnd = endOfDay(new Date()).toISOString()
+    const todayStart = getKstTodayStart()
+    const tomorrowStart = addDays(todayStart, 1)
 
     const { data, error } = await supabase.from('usage_logs')
         .select(`
@@ -16,8 +17,8 @@ export const getExpectSales = async (shopId: string): Promise<ApiRes<number>> =>
             product: store_products(*)
             `)
         .eq('shop_id', shopId)
-        .gte('started_at', todayStart)
-        .lte('started_at', todayEnd)
+        .gte('started_at', todayStart.toISOString())
+        .lt('started_at', tomorrowStart.toISOString())
 
     if (error) {
         console.error('get expect sales api error', error.message)

@@ -1,13 +1,13 @@
 'use server'
 
 import { supabaseServer } from "@/shared/api/supabase/server"
+import { getKstTodayStart } from "@/shared/utils"
 
 
 
 export const getTodayVisitCount = async(shopId: string) =>{
     const supabase = await supabaseServer()
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
+    const today = getKstTodayStart()
 
     const tomorrw = new Date(today)
     tomorrw.setDate(tomorrw.getDate() + 1)

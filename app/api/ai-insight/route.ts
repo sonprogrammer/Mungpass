@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { NextRequest, NextResponse } from "next/server"
 import { supabaseServer } from "@/shared/api/supabase/server"
-import { format } from "date-fns"
+import { toKstDate } from "@/shared/utils"
 
 
 const geminiAi = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!)
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
         const { statsData } = await req.json()
         const shopId = statsData.shop_id
-        const today = format(new Date(), 'yyyy-MM-dd')
+        const today = toKstDate()
 
         //* 이미 ai리포트를 받았는지 확인
         const { data: existingInsight } = await supabase.from('store_ai_insight').select('*').eq('shop_id', shopId).eq('created_at', today).single()
@@ -36,10 +36,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ insight: existingInsight.content }, { status: 200 })
         }
 
-        const now = new Date()
-        const currentYear = now.getFullYear()
-
-        const currentMonth = now.getMonth() + 1
+        const [currentYear, currentMonth] = today.split('-').map(Number)
         
         const model = geminiAi.getGenerativeModel({ model: 'gemini-3-flash-preview' })
 

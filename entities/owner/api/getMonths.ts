@@ -1,7 +1,7 @@
 'use server'
 import { ApiRes } from '@/shared/model';
 import { supabaseServer } from "@/shared/api/supabase/server";
-import { format } from "date-fns";
+import { toKstDate } from "@/shared/utils";
 
 export const getMonths = async (shopId: string): Promise<ApiRes<string[]>> => {
     try {
@@ -20,7 +20,7 @@ export const getMonths = async (shopId: string): Promise<ApiRes<string[]>> => {
         const dbMonths = data?.map((item: { month: string }) => item.month) || []
 
         // *현재달
-        const currentMonth = format(new Date(), 'yyyy-MM')
+        const currentMonth = toKstDate().slice(0, 7)
 
         // *현재달이 4월1일이고 아직까지 매출이없어도 표시하기 위함
         const months = dbMonths.includes(currentMonth)

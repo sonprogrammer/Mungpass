@@ -2,7 +2,7 @@
 
 import { supabaseServer } from "@/shared/api/supabase/server";
 import { ApiRes } from "@/shared/model";
-import { format } from "date-fns";
+import { toKstDate } from "@/shared/utils";
 
 export interface TodayTempStatusFromDB {
   id: string
@@ -20,8 +20,7 @@ export const getTodayTempStatus = async(shopId: string):Promise<ApiRes<TodayTemp
         
         const supabase = await supabaseServer()
         
-        const today = new Date()
-        const todayStr = format(today, 'yyyy-MM-dd')
+        const todayStr = toKstDate()
         
         const { data, error} = await supabase.from('shop_temp_status').select('*')
         .eq('shop_id', shopId)

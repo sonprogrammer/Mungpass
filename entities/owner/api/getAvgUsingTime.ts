@@ -2,20 +2,21 @@
 
 import { supabaseServer } from "@/shared/api/supabase/server"
 import { ApiRes } from "@/shared/model"
-import { endOfDay, startOfDay } from "date-fns"
+import { getKstTodayStart } from "@/shared/utils"
+import { addDays } from "date-fns"
 
 
 export const getAvgUsingTime = async (shopId: string): Promise<ApiRes<number>> => {
     const supabase = await supabaseServer()
-    const todayStart = startOfDay(new Date()).toISOString()
-    const todayEnd = endOfDay(new Date()).toISOString()
+    const todayStart = getKstTodayStart()
+    const tomorrowStart = addDays(todayStart, 1)
 
 
     const { data, error } = await supabase.from('usage_logs')
         .select('started_at, ended_at')
         .eq('shop_id', shopId)
-        .gte('started_at', todayStart)
-        .lt('started_at', todayEnd)
+        .gte('started_at', todayStart.toISOString())
+        .lt('started_at', tomorrowStart.toISOString())
 
     if (error) {
         console.error('avg using time api error', error.message)

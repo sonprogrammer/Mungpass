@@ -4,6 +4,7 @@ import { supabaseServer } from '@/shared/api/supabase/server';
 import { endOfMonth, format, parseISO, startOfMonth } from "date-fns"
 import { DailySalesData } from '@/entities/owner/model';
 import { ApiRes } from '@/shared/model';
+import { toKstDate } from '@/shared/utils';
 
 
 export const getDailySalesData = async (shopId: string, selectedMonth: string): Promise<ApiRes<DailySalesData[]>> => {
@@ -11,8 +12,8 @@ export const getDailySalesData = async (shopId: string, selectedMonth: string): 
         const supabase = await supabaseServer()
 
         const baseDate = parseISO(`${selectedMonth}-01`)
-        const startDate = format(startOfMonth(baseDate), 'yyyy-MM-dd 00:00:00')
-        const endDate = format(endOfMonth(baseDate), 'yyyy-MM-dd 23:59:59')
+        const startDate = format(startOfMonth(baseDate), 'yyyy-MM-dd 00:00:00+09:00')
+        const endDate = format(endOfMonth(baseDate), 'yyyy-MM-dd 23:59:59+09:00')
         const { data, error } = await supabase.from('usage_logs')
             .select(`
                                                 started_at,
@@ -39,7 +40,7 @@ export const getDailySalesData = async (shopId: string, selectedMonth: string): 
                 return acc;
             }
 
-            const dateKey = format(parseISO(cur.started_at), "yyyy-MM-dd");
+            const dateKey = toKstDate(parseISO(cur.started_at));
 
             if (!acc[dateKey]) {
                 acc[dateKey] = {

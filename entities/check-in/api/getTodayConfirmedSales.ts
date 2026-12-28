@@ -1,13 +1,13 @@
 'use server'
 import { supabaseServer } from "@/shared/api/supabase/server"
 import { ApiRes } from "@/shared/model"
-import { startOfDay } from "date-fns"
+import { getKstTodayStart } from "@/shared/utils"
 
 export const getTodayConfirmedSales = async (shopId: string): Promise<ApiRes<number>> => {
     try {
         const supabase = await supabaseServer()
 
-        const todayStart = startOfDay(new Date()).toISOString()
+        const todayStart = getKstTodayStart().toISOString()
 
         const { data, error } = await supabase.from('usage_logs').select('total_price')
             .eq('shop_id', shopId)
