@@ -64,7 +64,7 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="en">
+    <html lang="ko">
       <head>
         <link rel="apple-touch-icon" href="/logo-512.png?v=4" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
