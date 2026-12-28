@@ -69,7 +69,7 @@ export function FinishedLogList({ data, isPending, isVerified }: FinishedLogList
             <div className="flex flex-col h-full gap-4">
                 <div className="flex gap-2 sticky top-0 bg-white z-10 pb-2">
                     <Input.Search
-                        placeholder="강아지 또는 보호자 이름"
+                        placeholder="강아지·보호자 이름 (최근 한 달)"
                         onSearch={setSearchQuery}
                         className="flex-1"
                         allowClear

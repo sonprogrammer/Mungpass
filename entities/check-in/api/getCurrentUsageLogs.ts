@@ -4,10 +4,10 @@ import { CurrentUsageLog, UsageLogStatus } from "@/entities/check-in/model/types
 import { supabaseServer } from "@/shared/api/supabase/server";
 import { ApiRes } from "@/shared/model";
 
-export const getCurrentUsageLogs = async (myShopId: string, statuses: UsageLogStatus[]): Promise<ApiRes<CurrentUsageLog[]>> => {
+export const getCurrentUsageLogs = async (myShopId: string, statuses: UsageLogStatus[], startedAfter?: string): Promise<ApiRes<CurrentUsageLog[]>> => {
     const supabase = await supabaseServer()
 
-    const { data, error } = await supabase.from('usage_logs').select(`*, 
+    let query = supabase.from('usage_logs').select(`*, 
             dog: dogs(
                 name,
                 image_url,
@@ -28,6 +28,10 @@ export const getCurrentUsageLogs = async (myShopId: string, statuses: UsageLogSt
             `).eq('shop_id', myShopId)
         .in('status', statuses)
         .order('started_at', { ascending: false })
+
+    if (startedAfter) query = query.gte('started_at', startedAfter)
+
+    const { data, error } = await query
 
     if (error) {
         console.error('getCurrentUsageLogs failed', error)
