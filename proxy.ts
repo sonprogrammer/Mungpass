@@ -2,8 +2,8 @@
 import { createClient } from "@/shared/api/supabase/supabaseMiddleware";
 import { NextRequest, NextResponse } from "next/server";
 
-// * 지금은 차단하지 않고 위반만 브라우저 콘솔에 표시함. 실제로 차단하려면 '-Report-Only'를 빼면 됨
-const CSP_HEADER = 'Content-Security-Policy-Report-Only'
+// * 허용 목록에 없는 스크립트와 연결을 차단함. 새 외부 서비스를 쓸 때는 아래 목록에 주소를 추가해야 함
+const CSP_HEADER = 'Content-Security-Policy'
 
 function buildCsp(nonce: string) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
