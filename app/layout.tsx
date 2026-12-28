@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     type: 'website'
   },
-  other: {
-    "Content-Security-Policy": "upgrade-insecure-requests",
-  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
