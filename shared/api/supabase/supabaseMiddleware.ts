@@ -21,7 +21,6 @@ export function createClient(req: NextRequest) {
                         req.cookies.set(name, value);
                         res.cookies.set(name, value, {
                             ...options, path: '/',
-                            httpOnly: true,
                             secure: true, // 배포(HTTPS) 시 필수
                             sameSite: 'lax',
                         });
