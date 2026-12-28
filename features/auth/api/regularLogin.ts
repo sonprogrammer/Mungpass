@@ -39,7 +39,7 @@ export async function regularLogin(formData: FormData) {
     }
 
     if (profile.role === 'admin') {
-        return { success: true, data:{ ...data, actualRole: 'admin'} }
+        return { success: true }
     }
 
     if (profile.role !== role) {
@@ -47,5 +47,5 @@ export async function regularLogin(formData: FormData) {
         return { success: false, message: '선택한 회원 유형이 올바르지 않습니다.'}
     }
 
-    return { success: true, data: { ...data, actualRole: profile.role} }
+    return { success: true }
 }
