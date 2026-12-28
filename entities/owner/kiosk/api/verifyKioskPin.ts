@@ -1,14 +1,16 @@
-import { supabaseClient } from "@/shared/api/supabase/client";
+'use server'
+
+import { supabaseServer } from "@/shared/api/supabase/server";
 
 export const verifyKioskPin = async(shopId: string, pin: string) => {
-    const supabase = supabaseClient()
+    const supabase = await supabaseServer()
     
-    const { data,error} = await supabase.from('shops').select('kiosk_pin').eq('id', shopId).single()
+    const { data,error} = await supabase.from('shop_kiosk_pins').select('pin').eq('shop_id', shopId).single()
 
     if(error){
         console.error('핀번호 가져오기 실패 api', error)
         throw error
     }
 
-    return data.kiosk_pin === pin
+    return data.pin === pin
 }

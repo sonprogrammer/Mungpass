@@ -62,7 +62,6 @@ export interface Shop {
     manual_status: string | null;
     vacation_start_at: string | null;
     vacation_end_at: string | null;
-    kiosk_pin: string | null;
     kiosk_enabled: boolean;
     is_member: boolean;
 }
