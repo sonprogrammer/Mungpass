@@ -1,6 +1,7 @@
 'use client'
 
-import { useGetMyPetUsage } from "@/features/qr/model"
+import { useUserStore } from "@/entities/user/model"
+import { useGetMyPetUsage, useRealTimeMyPetUsage } from "@/features/qr/model"
 import { LiveUsageWidget } from "@/widgets/dog/ui"
 import { usePathname } from "next/navigation"
 
@@ -8,6 +9,8 @@ import { usePathname } from "next/navigation"
 
 export function GlobalLiveUsage() {
     const pathname = usePathname()
+    const userId = useUserStore(state => state.profile?.id)
+    useRealTimeMyPetUsage(userId)
     const { data: activeDogs =[]} = useGetMyPetUsage({statuses: ['staying']})
     
     if(pathname === '/my-pets' || !activeDogs.length) return null

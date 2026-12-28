@@ -8,21 +8,23 @@ import { useState } from "react"
 
 export function LiveUsageWidget({ activeDogs, dogCount }: { activeDogs: MyPetUsageAllInfo[], dogCount: number }) {
     const [isMinimized, setIsMinimized] = useState(true)
-    const [currentIndex, setCurrentIndex] = useState(0)
+    const [selectedIndex, setSelectedIndex] = useState(0)
 
 
     if (!activeDogs || activeDogs.length === 0) return null
 
+    // * 보고 있던 강아지가 퇴실해 목록이 줄어도 빈 카드가 나오지 않게 함
+    const currentIndex = Math.min(selectedIndex, activeDogs.length - 1)
     const currentUsage = activeDogs[currentIndex]
 
     const handleNext = (e: React.MouseEvent) => {
         e.stopPropagation()
-        if (currentIndex < activeDogs.length - 1) setCurrentIndex(prev => prev + 1)
+        if (currentIndex < activeDogs.length - 1) setSelectedIndex(currentIndex + 1)
     }
 
     const handlePrev = (e: React.MouseEvent) => {
         e.stopPropagation()
-        if (currentIndex > 0) setCurrentIndex(prev => prev - 1)
+        if (currentIndex > 0) setSelectedIndex(currentIndex - 1)
     }
 
     return (
@@ -69,7 +71,7 @@ export function LiveUsageWidget({ activeDogs, dogCount }: { activeDogs: MyPetUsa
                             ))}
                         </motion.div>
                         <button
-                            onClick={() => { setIsMinimized(true); setCurrentIndex(0) }}
+                            onClick={() => { setIsMinimized(true); setSelectedIndex(0) }}
                             className="cursor-pointer absolute top-4 right-4 p-2 bg-black/20 rounded-full text-white"
                         >
                             <Minimize2 className="w-4 h-4" />
@@ -79,7 +81,7 @@ export function LiveUsageWidget({ activeDogs, dogCount }: { activeDogs: MyPetUsa
                                 {activeDogs.map((_, idx) => (
                                     <div
                                         key={idx}
-                                        onClick={() => setCurrentIndex(idx)}
+                                        onClick={() => setSelectedIndex(idx)}
                                         className={`cursor-pointer w-2 h-2 rounded-full transition-all ${idx === currentIndex ? "bg-orange-500 w-4" : "bg-gray-300"
                                             }`}
                                     />
