@@ -11,6 +11,8 @@ export function useGetTodayConfirmedSales(shopId: string) {
             return res.data
         },
         enabled: !!shopId,
+        // * 서버에서 미리 받은 값을 화면이 뜨자마자 다시 조회하지 않게 함
+        staleTime: 1000 * 10,
         refetchInterval: false, 
         refetchOnWindowFocus: false,
     })

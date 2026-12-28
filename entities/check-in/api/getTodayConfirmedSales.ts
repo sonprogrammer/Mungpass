@@ -1,8 +1,9 @@
 'use server'
 import { supabaseServer } from "@/shared/api/supabase/server"
+import { ApiRes } from "@/shared/model"
 import { startOfDay } from "date-fns"
 
-export const getTodayConfirmedSales = async (shopId: string) => {
+export const getTodayConfirmedSales = async (shopId: string): Promise<ApiRes<number>> => {
     try {
         const supabase = await supabaseServer()
 
