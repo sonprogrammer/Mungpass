@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export function useGetSchedule(shopId: string) {
     return useQuery({
-        queryKey: ['schedules'],
+        queryKey: ['schedules', shopId],
         queryFn: async() => {
             const res = await getSchedule(shopId)
             if(!res.success) throw new Error(res.message)
