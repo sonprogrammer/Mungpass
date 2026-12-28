@@ -2,7 +2,7 @@
 
 import { Col, Row } from 'antd';
 import { OwnerSumCards, Tip, RealtimeUsageTable } from '@/widgets/owner/ui';
-import { useGetCurrentUsageLogs, useGetTodayVisitCount, useRealTimeUsage } from '@/entities/check-in/model';
+import { useGetCurrentUsageLogs, useGetTodayVisitCount } from '@/entities/check-in/model';
 import { useGetAvgTime, useGetShopInfo, useGetExpectedSales, useOwnerStoreStatus } from '@/entities/owner/model';
 
 
@@ -13,8 +13,6 @@ export function OwnerMainPageWidget() {
 
   // * 현재 승인된매장인지 확인
   const isVerified = useOwnerStoreStatus(state => state.isVerified)
-
-  useRealTimeUsage(shopInfo?.id)
 
   // * 오늘 방뭄수
   const { data: todayVisitCount, isPending: isTodayVisitPedning } = useGetTodayVisitCount()

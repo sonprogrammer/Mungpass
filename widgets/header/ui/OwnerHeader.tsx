@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useRealTimeUsage } from "@/entities/check-in/model";
 import { useGetOwnerHasStoreStatus } from "@/features/owner/model";
 import { useUserStore } from "@/entities/user/model";
 import { useNotificationStore, useRealTimeNotification } from "@/features/notification/model";
@@ -28,6 +29,8 @@ export function OwnerHeader() {
   const shopName = storeStatusInfo?.name || '확인 중'
   const status = storeStatusInfo?.status
 
+  // * 사장님 화면 어디에 있든 입퇴실이 바로 반영되도록 항상 떠 있는 헤더에서 구독함
+  useRealTimeUsage(shopId)
   useRealTimeNotification({ shopId })
   useInquiryRealTimeNoti({ userId: userId as string, isAdmin: false})
 

@@ -20,7 +20,7 @@ export function useRealTimeUsage(shopId: string | undefined) {
                                     },
                                     (payload) => {
                                         queryClient.invalidateQueries({queryKey: ['todayVisitCount', shopId]})
-                                        queryClient.invalidateQueries({queryKey: ['currentLogs', shopId, 'staying']})
+                                        queryClient.invalidateQueries({queryKey: ['currentLogs', shopId]})
                                         queryClient.invalidateQueries({queryKey: ['avgUsingTime', shopId]})
                                         queryClient.invalidateQueries({queryKey: ['expectedSales', shopId]})
                                         queryClient.invalidateQueries({queryKey: ['today-confirmed-sales', shopId]})
